@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glória Spatial · Atravesse a casa — Restaurante Glória, Joinville</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Restaurante Glória, Joinville/SC. Diga quantos convidados: a casa mostra o salão que comporta. Nobre até 140, Verde &amp; Branco até 150, Social até 550.">
+<link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="nobre.webp" as="image">
+<link rel="preload" href="../media/orig/vbB.webp" as="image">
+<link rel="preload" href="social.webp" as="image">
+<style>
+@font-face{font-family:"Space Grotesk";src:url(fonts/spacegrotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jbmono.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--ink:#0c0907;--txt:#eef1ec;--dim:#a3aab0;--sig:#2fb35a;--warm:#ffcf96;--mono:"JetBrains Mono",ui-monospace,monospace;--disp:"Space Grotesk",system-ui,sans-serif;--pad:clamp(16px,2.2vw,32px);--R:min(64vh,600px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--txt);font-family:var(--disp);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--mono);font-feature-settings:"zero" 0}
+
+/* stage */
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden}
+#still{position:absolute;inset:0;background:#0c0907 url(nobre.webp) center 40%/cover;filter:brightness(.42) saturate(.85);transition:opacity .9s ease}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.1s ease}
+.ready #gl{opacity:1}.ready #still{opacity:0}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,9,7,.82) 0,rgba(12,9,7,.35) 17%,transparent 30%,transparent 72%,rgba(12,9,7,.7) 100%),radial-gradient(ellipse 78% 70% at 50% 48%,rgba(12,9,7,.12) 40%,rgba(12,8,5,.72));transition:opacity .5s}
+body.maq #stage::after{opacity:.45}
+
+/* top */
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:var(--pad);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;letter-spacing:.02em;color:var(--dim)}
+.logo img{height:30px;width:auto;background:#fff;border-radius:3px;padding:3px 5px}
+nav{display:flex;gap:6px}
+nav a{font-size:14px;text-decoration:none;padding:9px 15px;border-radius:99px;border:1px solid rgba(238,241,236,.22);background:rgba(9,11,15,.55);backdrop-filter:blur(6px)}
+nav a:hover{border-color:var(--txt)}
+
+/* hero: the dial */
+#hero{position:relative;height:100vh;height:100svh;z-index:2}
+#dialwrap{position:fixed;left:50%;top:50%;width:var(--R);height:var(--R);transform:translate(-50%,-52%);z-index:3;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+body.maq #dialwrap{opacity:0;transform:translate(-50%,-52%) scale(.86);pointer-events:none}
+#ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ring .hit{fill:none;stroke:transparent;stroke-width:80;pointer-events:stroke;cursor:grab;touch-action:none}
+#ring{filter:drop-shadow(0 0 6px rgba(0,0,0,.55))}
+#ring .base{fill:none;stroke:rgba(238,241,236,.4);stroke-width:1}
+#ring .prog{fill:none;stroke:rgba(238,241,236,.82);stroke-width:1.5;stroke-linecap:round}
+#ring .th{stroke:rgba(238,241,236,.45);stroke-width:1}
+#ring .th.on{stroke:var(--warm);stroke-width:1.5}
+#ring text{font-family:var(--mono);font-size:11px;fill:rgba(238,241,236,.78);letter-spacing:.08em}
+#ring text.on{fill:var(--warm)}
+#ring .knob{fill:var(--txt);stroke:rgba(12,9,7,.6);stroke-width:2}
+.q{position:absolute;left:50%;top:calc(-1 * clamp(46px,8vh,84px));transform:translateX(-50%);text-align:center;width:max-content;max-width:90vw}
+.q h1{font-weight:500;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.01em}
+.q p{font-size:14px;color:var(--dim);margin-top:4px}
+.read{position:absolute;padding:0 40px;background:radial-gradient(closest-side,rgba(12,9,7,.5),transparent);left:50%;top:50%;transform:translate(-50%,-56%);text-align:center;width:max-content}
+#num{display:block;text-shadow:0 2px 40px rgba(0,0,0,.5);font-weight:250;font-size:clamp(110px,19vh,190px);line-height:.84;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.read small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-top:6px}
+#room{position:absolute;left:50%;top:73%;transform:translateX(-50%);text-align:center;width:max-content;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+#room b{display:block;font-weight:500;font-size:clamp(17px,1.6vw,22px)}
+#room span{font-family:var(--mono);font-size:12px;color:var(--warm)}
+#range{position:absolute;left:12%;right:12%;bottom:-60px;opacity:0;height:1px}
+#dialwrap:focus-within #ring .knob{fill:var(--sig)}
+#dialwrap:has(#range:focus-visible){outline:2px solid var(--sig);outline-offset:14px;border-radius:50%}
+
+/* single CTA */
+#cta{position:fixed;left:50%;bottom:calc(var(--pad) + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--txt);color:#0a0c0e;border-radius:99px;padding:8px 8px 8px 22px;font-size:15px;font-weight:500;white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#cta i{font-style:normal;background:var(--sig);color:#fff;border-radius:99px;padding:9px 14px;font-size:14px}
+#cta:hover i{background:#23944a}
+#cta .mono{font-size:13px;color:#3b4148}
+.lunch{position:fixed;left:var(--pad);bottom:calc(var(--pad) + 6px);z-index:5;font-size:13px;color:var(--dim);text-decoration:none;line-height:1.45}
+.lunch b{color:var(--txt);font-weight:500;display:block}
+.hint{position:fixed;right:var(--pad);bottom:calc(var(--pad) + 6px);z-index:5;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+body.maq .hint,body.maq .lunch{opacity:0;pointer-events:none}
+.lunch,.hint{transition:opacity .4s}
+
+/* maquete section */
+#maq{position:relative;height:125vh;z-index:2;pointer-events:none}
+#maqhead{position:fixed;left:0;right:0;top:0;padding:calc(var(--pad) + 54px) var(--pad) 0;text-align:center;opacity:0;transition:opacity .5s}
+body.maq:not(.out) #maqhead{opacity:1}
+#maqhead h2{font-weight:500;font-size:clamp(22px,2.6vw,34px)}
+#maqhead p{color:var(--dim);font-size:14px;margin-top:6px}
+.lbl{position:fixed;left:0;top:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .4s;text-align:center;transform:translate(-50%,0);width:max-content}
+body.maq .lbl{opacity:1}
+.lbl b{display:block;font-weight:500;font-size:15px}
+.lbl span{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.lbl.fit span{color:var(--sig)}
+.lbl em{display:block;font-style:normal;font-size:12px;color:var(--dim);max-width:200px;margin:2px auto 0}
+
+/* almoço */
+#almoco{position:relative;z-index:7;background:#0d0f12;min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+#almoco .ph{height:46vh;background:#1a1c1f url(../media/orig/r007.webp) center 55%/cover;position:relative}
+#almoco .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,18,.1),#0d0f12)}
+#almoco .in{padding:0 var(--pad) calc(var(--pad) + 90px);margin-top:-12vh;position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+#almoco h2{grid-column:1/-1;font-weight:500;font-size:clamp(40px,6.4vw,96px);letter-spacing:-.035em;line-height:.95}
+.hrs{grid-column:1/6;font-family:var(--mono);font-size:15px;line-height:1.9}
+.hrs b{font-family:var(--disp);font-weight:500;color:var(--warm);font-size:13px;letter-spacing:.1em;text-transform:uppercase;display:block}
+.inf{grid-column:6/10;font-size:15px;line-height:1.6;color:var(--dim)}
+.inf strong{color:var(--txt);font-weight:500}
+.lk{grid-column:10/13;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.lk a{text-decoration:none;border-bottom:1px solid rgba(238,241,236,.25);padding:6px 0}
+.lk a:hover{border-color:var(--txt)}
+.foot{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:#6d757c;margin-top:28px}
+
+/* static fallback (no WebGL / reduced motion) */
+.static #gl{display:none}.static #still{opacity:1;filter:none;background:#0b0d10}
+.static #still{display:grid;grid-template-columns:1fr 1fr 2fr;gap:2vw;padding:22vh 4vw 26vh;align-items:center}
+.static #still div{height:42vh;background:center/cover;filter:brightness(.35) saturate(.5);transition:filter .4s}
+.static #still div.fit{filter:none;outline:1px solid var(--sig);outline-offset:6px}
+
+@media (max-width:760px){
+  :root{--R:min(84vw,340px)}
+  #dialwrap{transform:translate(-50%,-58%)}
+  body.maq #dialwrap{transform:translate(-50%,-58%) scale(.86)}
+  nav a.c{display:none}
+  .logo span{display:none}
+  .q{top:-96px}.q h1{font-size:22px}.q p{font-size:13px}
+  #num{font-size:104px}
+  #room{top:72%}#room b{font-size:16px}
+  .hint{display:none}
+  #ring text{font-size:18px}#ring .base{stroke-width:1.6}#ring .prog{stroke-width:2.4}#ring .knob{r:9px}
+  .lunch{left:0;right:0;text-align:center;bottom:calc(var(--pad) + 74px);font-size:12px}
+  #cta{left:var(--pad);right:var(--pad);transform:none;justify-content:space-between;font-size:14px;padding-left:18px}
+  #cta .mono{display:none}
+  .lbl em{display:none}.lbl b{font-size:13px}
+  #almoco .in{grid-template-columns:1fr;margin-top:-8vh}
+  #almoco .in>*{grid-column:1/-1}
+  .static #still{grid-template-columns:1fr;padding:14vh 8vw 30vh;gap:10px}.static #still div{height:16vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><div id="still"></div><canvas id="gl"></canvas></div>
+
+<header>
+  <a class="logo" href="#hero"><img src="../media/orig/logo.png" alt="Restaurante Glória" width="60" height="30"><span>Joinville · Bairro Glória · 33 anos de tradição</span></a>
+  <nav aria-label="Jornadas"><a href="#almoco">Almoçar</a><a class="c" href="#maq">Os três salões</a></nav>
+</header>
+
+<main>
+<section id="hero" aria-labelledby="q">
+  <div id="dialwrap">
+    <div class="q"><h1 id="q">Quantas pessoas vêm celebrar?</h1><p>Gire o anel. A casa leva você ao salão que comporta.</p></div>
+    <svg id="ring" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
+    <div id="room" aria-live="polite"><b>Salão Nobre</b><span>até 140 pessoas</span></div>
+    <div class="read"><span id="num" class="mono-num">10</span><small>convidados</small></div>
+    <label class="sr" for="range">Número de convidados</label>
+    <input id="range" type="range" min="10" max="550" step="10" value="10" aria-describedby="room">
+  </div>
+  <a class="lunch" href="#almoco"><b>Almoço hoje · <span id="today">11h às 14h15</span></b>buffet a quilo · R. Marquês de Olinda, 3451</a>
+  <span class="hint">role ↓ a casa vista de cima</span>
+</section>
+
+<section id="maq" aria-labelledby="mh">
+  <div id="maqhead"><h2 id="mh">Três salões, uma casa.</h2><p>Cada mesa no piso = 10 lugares. As verdes são os seus convidados.</p></div>
+  <div class="lbl" data-i="0"><b>Salão Nobre</b><span>até 140</span><em>requinte e praticidade · sociais e corporativos</em></div>
+  <div class="lbl" data-i="1"><b>Verde &amp; Branco</b><span>até 150</span><em>aconchegante e prático · cardápios já elaborados</em></div>
+  <div class="lbl" data-i="2"><b>Salão Social</b><span>até 550</span><em>o maior e mais tradicional · diferentes layouts</em></div>
+</section>
+
+<a id="cta" href="https://wa.me/5547996382552" target="_blank" rel="noopener"><span>Pedir orçamento <span class="mono" id="ctax">· 10 no Nobre</span></span><i>WhatsApp</i></a>
+
+<section id="almoco" aria-labelledby="ah">
+  <div class="ph" role="img" aria-label="Buffet de saladas do Restaurante Glória"></div>
+  <div class="in">
+    <h2 id="ah">Almoço de todo dia.<br>Comida caseira e alemã.</h2>
+    <p class="hrs"><b>Buffet a quilo</b>seg a sáb · 11h às 14h15<br>dom e feriados · 11h às 14h45</p>
+    <p class="inf"><strong>Carnes, acompanhamentos, saladas e sobremesas.</strong> Dois buffets com quatro acessos, cinco caixas, climatização, acessibilidade e espaço infantil. Estacionamento gratuito para mais de 260 carros.</p>
+    <p class="lk"><a href="https://maps.google.com/?q=R.+Marqu%C3%AAs+de+Olinda,+3451,+Joinville" target="_blank" rel="noopener">Como chegar · R. Marquês de Olinda, 3451 →</a><a href="https://www.ifood.com.br/delivery/joinville-sc/restaurante-gloria-delivery-gloria/f60fbbe5-1ad5-410e-8a05-7ce4b188c744" target="_blank" rel="noopener">Delivery no iFood →</a><a href="tel:+554734222919">(47) 3422-2919</a><a href="https://restaurantegloria.com.br/site/tour/" target="_blank" rel="noopener">Tour 360º →</a></p>
+    <p class="foot">Restaurante Glória · Joinville/SC · restaurante@restaurantegloria.com.br · Salas da cena: fotos reais projetadas em volumes; disposição e mesas ilustrativas, não é planta.</p>
+  </div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

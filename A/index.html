@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Restaurante Glória · A luz sobre a mesa</title>
+<meta name="description" content="Restaurante Glória, Joinville/SC. Comida caseira e culinária alemã. Almoço em buffet a quilo e três salões de eventos.">
+<meta name="theme-color" content="#07090a">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../media/h034.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<a class="skip" href="#almoco">Pular para o almoço de hoje</a>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- static composed frame: no WebGL / reduced motion -->
+<div class="still" aria-hidden="true">
+  <div class="still__bg"></div>
+  <div class="still__word">GLÓRIA</div>
+  <img class="still__cut" src="assets/cut.webp" alt="" width="1400" height="934">
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#topo" aria-label="Restaurante Glória — início">
+    <img src="../media/orig/logo.png" alt="Restaurante Glória" width="94" height="50">
+  </a>
+  <p class="top__meta mono">Joinville · SC<br><span>Bairro Glória</span></p>
+  <a class="top__link mono" href="https://www.ifood.com.br/delivery/joinville-sc/restaurante-gloria-delivery-gloria/f60fbbe5-1ad5-410e-8a05-7ce4b188c744" target="_blank" rel="noopener">Delivery iFood ↗</a>
+</header>
+
+<main id="topo">
+  <!-- 01 · hero + dive -->
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <div class="hero__pin">
+      <h1 id="h1" class="sr-only">Restaurante Glória — comida caseira e culinária alemã em Joinville</h1>
+      <div class="hero__ui" data-hero-ui>
+        <p class="hero__lede">
+          Comida caseira e culinária alemã.<br>33 anos de tradição no bairro Glória.
+        </p>
+        <a class="today" href="#almoco" data-today>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="mono today__k">Almoço hoje</span>
+          <span class="today__v" data-hours>11h–14h15</span>
+          <span class="today__s mono" data-status>—</span>
+        </a>
+        <p class="hero__note mono" aria-hidden="true">
+          <span>Ave assada · repolho roxo</span>
+        </p>
+        <p class="hero__hint mono" aria-hidden="true" data-hint>Mova a luz</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · almoço hoje, dentro do salão -->
+  <section class="hall" id="almoco" aria-labelledby="almoco-t">
+    <div class="hall__pin">
+      <div class="room" data-room>
+        <div class="room__ceil" aria-hidden="true">
+          <span>Climatizado</span><span>Acessível para cadeirantes</span><span>Espaço infantil</span><span>Dois buffets · quatro acessos</span><span>Cinco caixas</span>
+        </div>
+        <div class="room__floor" aria-hidden="true">
+        </div>
+        <div class="room__wall room__wall--l" data-wall>
+          <p class="mono k">Horário do almoço</p>
+          <ul class="hours">
+            <li data-day="wk"><span>Segunda a sábado</span><b>11h–14h15</b></li>
+            <li data-day="su"><span>Domingos e feriados</span><b>11h–14h45</b></li>
+          </ul>
+        </div>
+        <div class="room__wall room__wall--r" data-wall>
+          <p class="mono k">Buffet a quilo</p>
+          <ul class="buffet">
+            <li>Carnes</li><li>Acompanhamentos</li><li>Saladas</li><li>Sobremesas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="vp" data-vp>
+        <p class="mono k vp__k"><span>02 — </span><span id="almoco-t">Almoço hoje</span> · <span data-date>—</span></p>
+        <p class="vp__status" data-big>Aberto</p>
+        <p class="vp__sub" data-sub>—</p>
+        <div class="vp__go">
+          <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&query=R.%20Marqu%C3%AAs%20de%20Olinda%2C%203451%20-%20Gl%C3%B3ria%2C%20Joinville%20-%20SC" target="_blank" rel="noopener">Traçar rota <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="tel:+554734222919">Ligar (47) 3422-2919</a>
+        </div>
+        <p class="vp__addr mono">R. Marquês de Olinda, 3451 · Glória · Joinville/SC<br>Estacionamento amplo e gratuito · mais de 260 vagas</p>
+      </div>
+      <!-- mobile/a11y readable list of structure (visual version is the ceiling) -->
+      <ul class="sr-only">
+        <li>Climatizado</li><li>Acessível para cadeirantes</li><li>Espaço infantil</li><li>Dois buffets com quatro acessos</li><li>Cinco caixas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 · saída: celebrar + contato -->
+  <section class="out" id="contato" aria-labelledby="out-t">
+    <div class="out__in">
+      <h2 id="out-t" class="out__t"><span class="mono k">03 — Depois do almoço</span>A mesa também<br>vira festa.</h2>
+      <ol class="salas">
+        <li><b>140</b><span>Salão Nobre<br><i>sociais e corporativos</i></span></li>
+        <li><b>150</b><span>Salão Verde &amp; Branco<br><i>cardápios prontos, almoço ou jantar</i></span></li>
+        <li><b>550</b><span>Salão Social<br><i>casamentos, formaturas, corporativos</i></span></li>
+      </ol>
+      <div class="out__cta">
+        <a class="btn btn--light" href="https://wa.me/5547996382552?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20um%20evento%20no%20Restaurante%20Gl%C3%B3ria." target="_blank" rel="noopener">Pedir orçamento no WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://restaurantegloria.com.br/site/tour/" target="_blank" rel="noopener">Tour 360º dos salões <span aria-hidden="true">↗</span></a>
+      </div>
+      <footer class="foot mono">
+        <span>Restaurante Glória · R. Marquês de Olinda, 3451 · Glória · Joinville/SC</span>
+        <span><a href="tel:+554734222919">(47) 3422-2919</a> · <a href="https://wa.me/5547996382552" target="_blank" rel="noopener">WhatsApp (47) 99638-2552</a> · <a href="mailto:restaurante@restaurantegloria.com.br">restaurante@restaurantegloria.com.br</a> · <a href="https://facebook.com/RestauranteGloria" target="_blank" rel="noopener">Facebook</a></span>
+        <span>Pratos congelados: saboreie nossas delícias na sua casa · <a href="https://www.ifood.com.br/delivery/joinville-sc/restaurante-gloria-delivery-gloria/f60fbbe5-1ad5-410e-8a05-7ce4b188c744" target="_blank" rel="noopener">iFood</a></span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<!-- floating journeys -->
+<nav class="dock" aria-label="Jornadas">
+  <a class="dock__a" href="#almoco" data-j="almoco"><span class="dot" aria-hidden="true"></span>Almoçar</a>
+  <button class="dock__a" type="button" data-open-celebrar aria-haspopup="dialog">Celebrar</button>
+  <a class="dock__a dock__wa" href="https://wa.me/5547996382552" target="_blank" rel="noopener" aria-label="WhatsApp (47) 99638-2552">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+    <span class="dock__wa-t">WhatsApp</span>
+  </a>
+</nav>
+
+<dialog class="cel" id="celebrar" aria-labelledby="cel-t">
+  <div class="cel__bg" aria-hidden="true"></div>
+  <form method="dialog" class="cel__x"><button class="mono" aria-label="Fechar">Fechar ✕</button></form>
+  <div class="cel__in">
+    <p class="mono k">Celebrar · três salões</p>
+    <h2 id="cel-t" class="cel__t">Casamentos, formaturas, corporativos.</h2>
+    <ol class="salas salas--cel">
+      <li><b>140</b><span>Salão Nobre<br><i>requinte e praticidade · sociais e corporativos</i></span></li>
+      <li><b>150</b><span>Salão Verde &amp; Branco<br><i>aconchegante · cardápios já elaborados · maîtres, garçons, recepção e decoração</i></span></li>
+      <li><b>550</b><span>Salão Social<br><i>o maior e mais tradicional · diferentes layouts</i></span></li>
+    </ol>
+    <div class="out__cta">
+      <a class="btn btn--light" href="https://wa.me/5547996382552?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20um%20evento%20no%20Restaurante%20Gl%C3%B3ria." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://restaurantegloria.com.br/site/tour/" target="_blank" rel="noopener">Tour 360º <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="cel__ph mono">Placeholder · vídeo de 8 s do Salão Social montado para casamento (shot list #6)</p>
+  </div>
+</dialog>
+
+<div class="cursor" aria-hidden="true"><i></i></div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

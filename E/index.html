@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Restaurante Glória · Mesa para 1 ou para 550 · Joinville</title>
+<meta name="description" content="Restaurante Glória, Joinville. Almoço de buffet a quilo e três salões de eventos: Nobre (até 140), Verde &amp; Branco (até 150) e Social (até 550).">
+<meta name="theme-color" content="#0a0c0c">
+<link rel="icon" href="data:,">
+<link rel="preload" href="img/plate.webp" as="image">
+<link rel="preload" href="fonts/funneldisplay-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/funnelsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Funnel Display";src:url(fonts/funneldisplay-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Sans";src:url(fonts/funnelsans-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  --linen:#0a0c0c; --white:#eef0ef; --ink:#16191c; --txt:#eef0ef; --mute:#9aa3a3; --graphite:#2a2e32; --mid:#646b72; --line:#c3c9ce;
+  --red:#d0262c; --red-d:#a81c22; --floor:#cfd4d8;
+  --fd:"Funnel Display",system-ui,sans-serif; --fs:"Funnel Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--linen);color:var(--txt);font-family:var(--fs);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:50;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:14px}
+.skip:focus{top:12px}
+
+/* ---------- STAGE ---------- */
+#stage{position:relative;height:960vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--linen)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+  background:radial-gradient(62% 70% at 50% 42%,rgba(255,255,255,1) 35%,rgba(120,130,130,1) 80%,rgba(40,46,46,1) 100%)}
+.light::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;
+  background:radial-gradient(30% 36% at 50% 42%,rgba(255,176,104,.40),rgba(255,156,80,.13) 55%,rgba(255,140,60,0) 80%);transition:opacity .8s}
+.hud.s2~.light::after,.sticky.far .light::after{opacity:.35}
+.sweep{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,200,140,.22) 50%,rgba(255,255,255,0) 62%);
+  animation:sweep 2.4s .35s cubic-bezier(.4,.1,.2,1) forwards}
+@keyframes sweep{0%{opacity:1;transform:translateX(-60%)}80%{opacity:1}100%{opacity:0;transform:translateX(60%)}}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.10;mix-blend-mode:overlay;animation:gr 1.2s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
+#photo{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity,transform}
+#photo img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;filter:saturate(.82) contrast(1.04) brightness(1.02)}
+#photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,18,.45),rgba(10,14,18,0) 30%,rgba(10,14,18,0) 50%,rgba(14,17,20,.8) 85%,#0e1114)}
+.fallback{position:absolute;inset:0;display:none;place-items:center}
+.nogl .fallback{display:grid}
+.nogl #gl{display:none}
+.fallback img{width:min(50vw,720px);filter:drop-shadow(18px 26px 26px rgba(0,0,0,.6)) drop-shadow(2px 4px 3px rgba(0,0,0,.5));transform:translateY(-6vh)}
+.nogl .sticky{background:radial-gradient(40% 46% at 50% 44%,#3a2d1f,#121616 70%,#080a0a)}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+.hud>*{pointer-events:auto}
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,3vw,44px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:34px;width:auto;display:block}
+.brand span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);line-height:1.25}
+.nav{display:flex;gap:8px;align-items:center}
+.chip,.btn-ghost{font:500 13px/1 var(--fs);display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(10,12,12,.55);color:var(--txt);cursor:pointer;text-decoration:none;transition:background .3s,border-color .3s}
+.chip:hover,.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4)}
+.dot{width:7px;height:7px;border-radius:50%;background:#2f9a52;box-shadow:0 0 0 3px rgba(47,154,82,.16)}
+.dot.off{background:#9aa1a7;box-shadow:none}
+.chip b{font-weight:600}
+.intro{position:absolute;left:50%;top:clamp(26px,3.4vh,34px);width:min(520px,44vw);margin-left:calc(min(520px,44vw)/-2);text-align:center;transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.intro.away{opacity:0;transform:translateY(-14px);pointer-events:none}
+h1{font:500 clamp(20px,1.7vw,26px)/1.05 var(--fd);letter-spacing:-.02em}
+h1 .l{display:inline-block!important;margin:0 .14em}
+h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .l>span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+h1 .l:nth-child(2)>span{animation-delay:.12s}
+h1 em{font-style:normal;color:var(--red)}
+@keyframes rise{to{transform:none}}
+.lede{margin:8px auto 0;font-size:12.5px;line-height:1.45;color:var(--mute);max-width:380px;opacity:0;animation:fade .9s .55s forwards}
+@keyframes fade{to{opacity:1}}
+
+/* counter */
+.ctr{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(14px,2.6vh,28px);display:flex;flex-direction:column;align-items:center;text-align:center;width:min(560px,60vw)}
+.ctr-k{font:600 10px/1 var(--fs);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.ctr-k .drag{display:inline-flex;gap:6px;align-items:center;color:var(--red)}
+.ctr-k .drag svg{width:22px;height:10px}
+.num{font:300 clamp(120px,15vw,220px)/.8 var(--fd);letter-spacing:-.06em;display:flex;justify-content:center;cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;color:#f3f1ec;text-shadow:0 10px 40px rgba(0,0,0,.55);mix-blend-mode:normal;padding:.04em .04em .02em 0;border-radius:12px;position:relative}
+.num:focus-visible{outline-offset:6px}
+.dg{height:.86em;overflow:hidden;display:inline-block;width:.56em;transition:width .5s var(--ease),opacity .4s}
+.dg.hide{width:0;opacity:0}
+.num.fast .dg,.num.fast .dg i{transition:none}
+.dg i{display:block;font-style:normal;transition:transform .3s var(--ease)}
+.dg i b{display:block;height:.86em;line-height:.86em;font-weight:400;text-align:center}
+.ctr-r{margin-top:4px;min-width:0;order:2}
+.ctr .num{order:1}.ctr .ctr-k{order:3;margin:10px 0 0}.ctr .ruler{order:4}
+.unit{font:500 17px/1.1 var(--fd);letter-spacing:-.01em;color:var(--txt)}
+.ctx{margin:5px auto 0;font-size:12.5px;line-height:1.4;color:var(--mute);max-width:440px;min-height:2.8em}
+.ruler{margin-top:8px;position:relative;height:34px;width:min(520px,56vw);cursor:pointer;touch-action:none}
+.ruler .ax{position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(255,255,255,.22)}
+.ruler .fill{position:absolute;left:0;top:8px;height:3px;background:var(--red);border-radius:2px;width:0}
+.ruler .tk{position:absolute;top:4px;width:1px;height:11px;background:rgba(255,255,255,.4)}
+.ruler .tk span{position:absolute;top:15px;left:50%;transform:translateX(-50%);font:600 10px/1 var(--fs);letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+.ruler .tk.on span{color:var(--txt)}
+.ruler .kn{position:absolute;top:2px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(208,38,44,.18),0 2px 6px rgba(0,0,0,.2)}
+.cta-wrap{position:absolute;right:clamp(18px,3vw,44px);bottom:clamp(24px,4.5vh,44px);display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.cta{display:inline-flex;align-items:center;gap:14px;padding:18px 22px 18px 24px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font:600 16px/1 var(--fs);letter-spacing:-.005em;box-shadow:0 10px 30px -10px rgba(208,38,44,.6);transition:background .3s,transform .4s var(--ease)}
+.cta:hover{background:var(--red-d);transform:translateY(-2px)}
+.cta .n{font-family:var(--fd);font-variant-numeric:tabular-nums}
+.cta svg{width:18px;height:18px;flex:none}
+.cta-sub{font-size:12px;color:var(--mute);letter-spacing:.02em}
+.cta-sub a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.hint{position:absolute;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:600 10px/1 var(--fs);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px;transition:opacity .5s}
+.hint i{display:block;width:1px;height:56px;background:linear-gradient(var(--mute),transparent);animation:hint 1.8s var(--ease) infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* room label (projected) */
+.room{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .4s;white-space:nowrap;will-change:transform}
+.room.on{opacity:1}
+.room .rn{font:500 clamp(26px,2.6vw,40px)/1 var(--fd);letter-spacing:-.03em;color:var(--txt);display:flex}
+.room .rn span{display:inline-block;transform:translateY(.5em);opacity:0}
+.room.snap .rn span{animation:let .7s var(--ease) forwards}
+@keyframes let{to{transform:none;opacity:1}}
+.room .rc{margin-top:6px;font:600 11px/1 var(--fs);letter-spacing:.12em;text-transform:uppercase;color:var(--txt);display:flex;gap:10px;align-items:center}
+.room .rc b{color:#111;background:var(--txt);padding:4px 7px;border-radius:4px;letter-spacing:.04em;font-size:12px}
+.room .rc i{font-style:normal;color:#c9cfcf;letter-spacing:.06em;text-transform:none;font-weight:500}
+.room.full .rc b{background:var(--red)}
+.s2head{position:absolute;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:clamp(96px,15vh,150px);color:#fff;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .9s var(--ease);pointer-events:none}
+.s2head.on{opacity:1;transform:none}
+.s2head p{font:600 11px/1 var(--fs);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.s2head h2{font:500 clamp(44px,6vw,96px)/.92 var(--fd);letter-spacing:-.04em;margin-top:14px;max-width:12ch}
+.nogl .hint,.nogl .room{display:none}
+.hud .ctr,.hud .cta-wrap{transition:opacity .5s,transform .7s var(--ease)}
+.hud.s2 .ctr,.hud.s2 .cta-wrap{opacity:0;transform:translateY(30px);pointer-events:none}
+.dark .num,.dark .unit,.dark .ctr-k,.dark .ctx{color:#fff}
+.dark .ctx{color:rgba(255,255,255,.82)}
+.dark .ruler .ax{background:rgba(255,255,255,.4)}
+.dark .ruler .tk{background:rgba(255,255,255,.6)}
+.dark .ruler .tk span{color:rgba(255,255,255,.75)}
+.dark .cta-sub{color:rgba(255,255,255,.8)}
+.dark .cta-sub a{border-color:rgba(255,255,255,.4)}
+.dark .hint{opacity:0}
+.brand img{transition:background .4s,padding .4s;border-radius:6px}
+.brand img{background:#fff;padding:4px 7px}
+.dark .brand span{color:rgba(255,255,255,.8)}
+.num,.unit,.ctx,.ctr-k{transition:color .5s}
+
+/* popover almoço */
+.pop{position:absolute;right:clamp(18px,3vw,44px);top:72px;width:min(380px,calc(100vw - 36px));background:#fbfcfd;border:1px solid rgba(22,25,28,.1);border-radius:18px;padding:22px;box-shadow:0 30px 60px -20px rgba(20,30,40,.35);z-index:5;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop h3{font:500 26px/1 var(--fd);letter-spacing:-.02em}
+.pop .st{margin-top:8px;font-size:13px;color:var(--mid)}
+.pop dl{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.pop dt{color:var(--mid)}
+.pop p{font-size:14px;line-height:1.5;margin-top:14px;color:#3d444b}
+.pop .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pop .row a{font:600 13px/1 var(--fs);padding:10px 13px;border-radius:999px;border:1px solid rgba(22,25,28,.16);text-decoration:none}
+.pop .row a.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- SECTION 2 ---------- */
+#celebrar{position:relative;background:#0e1114;color:#fff}
+.s2hero{height:100vh;height:100svh;position:relative;overflow:hidden;display:none}
+.nogl .s2hero{display:block}
+.s2hero img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;filter:saturate(.82) contrast(1.04) brightness(1.02)}
+.s2hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,18,.45),rgba(10,14,18,0) 30%,rgba(10,14,18,0) 55%,rgba(14,17,20,1))}
+.s2hero .s2in{position:absolute;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:clamp(150px,22vh,220px);z-index:2}
+.s2hero .s2in p.k{font:600 11px/1 var(--fs);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.s2hero .h{font:500 clamp(44px,6vw,96px)/.92 var(--fd);letter-spacing:-.04em;margin-top:14px;max-width:12ch}
+.s2hero .cap{position:absolute;right:clamp(18px,3vw,44px);top:84px;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.7);z-index:2}
+.wrap{padding:0 clamp(18px,3vw,44px)}
+.lead{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;padding:24px 0 90px;border-bottom:1px solid rgba(255,255,255,.12)}
+.lead p{font-size:clamp(18px,1.6vw,24px);line-height:1.4;color:rgba(255,255,255,.86);max-width:30ch}
+.types{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.types span{font:500 clamp(22px,2.4vw,34px)/1 var(--fd);letter-spacing:-.02em;padding:14px 20px;border:1px solid rgba(255,255,255,.2);border-radius:999px}
+.halls{padding:70px 0 40px}
+.halls h3{font:600 11px/1 var(--fs);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:26px}
+.hall{display:grid;grid-template-columns:160px minmax(0,1.2fr) 220px minmax(0,1fr) auto;gap:32px;align-items:center;padding:28px 0;border-top:1px solid rgba(255,255,255,.12)}
+.hall:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.hall .cn{font:300 clamp(64px,7vw,112px)/.8 var(--fd);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.hall .cn small{display:block;font:600 11px/1 var(--fs);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:12px}
+.hall h4{font:500 30px/1 var(--fd);letter-spacing:-.02em}
+.hall p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.72);margin-top:10px;max-width:42ch}
+.hall svg{width:100%;height:auto;display:block}
+.hall figure{aspect-ratio:16/10;overflow:hidden;border-radius:10px;background:#1a1e22}
+.hall figure img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85)}
+.hall .act{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.hall .act a,.hall .act button{font:600 13px/1 var(--fs);padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;cursor:pointer;text-decoration:none;text-align:center;white-space:nowrap}
+.hall .act a.p{background:var(--red);border-color:var(--red)}
+.hall .act button:hover,.hall .act a:hover{border-color:#fff}
+.note{font-size:12px;color:rgba(255,255,255,.5);margin-top:18px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:60px 0 80px}
+.more>div{border-top:1px solid rgba(255,255,255,.2);padding-top:18px}
+.more h5{font:500 22px/1.1 var(--fd);letter-spacing:-.01em}
+.more p{font-size:14px;line-height:1.55;color:rgba(255,255,255,.72);margin-top:10px}
+.more a{color:#fff}
+.ph{margin-top:14px;aspect-ratio:16/9;border-radius:10px;border:1px dashed rgba(255,255,255,.28);display:grid;place-items:center;text-align:center;padding:16px;font-size:12px;line-height:1.4;color:rgba(255,255,255,.6);background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px)}
+footer{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;padding:34px clamp(18px,3vw,44px) 120px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.7)}
+footer img{height:40px;background:#fff;border-radius:8px;padding:6px 10px}
+footer a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+/* dock (section 2) */
+.dock{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(18,21,24,.92);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .6s var(--ease);color:#fff}
+.dock.on{transform:translate(-50%,0)}
+.dock button{background:none;border:0;color:#fff;font:600 13px/1 var(--fs);padding:12px 14px;border-radius:999px;cursor:pointer}
+.dock button:hover{background:rgba(255,255,255,.08)}
+.dock .dn{font:500 22px/1 var(--fd);letter-spacing:-.03em;padding:0 6px 0 10px}
+.dock a{background:var(--red);color:#fff;text-decoration:none;font:600 13px/1 var(--fs);padding:13px 16px;border-radius:999px;white-space:nowrap}
+
+/* ---------- MOBILE ---------- */
+@media (max-width:760px){
+  #stage{height:820vh}
+  .hud::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;background:linear-gradient(rgba(8,10,10,0),rgba(8,10,10,.78) 40%,rgba(8,10,10,.92));transition:opacity .6s}
+  .hud.dark::before{opacity:0}
+  .top{padding:14px 16px}
+  .brand img{height:26px}
+  .brand span{display:none}
+  .chip{padding:9px 12px;font-size:12px}
+  .nav .btn-ghost{display:none}
+  .intro{top:62px;left:16px;right:16px;width:auto;margin-left:0}
+  h1{font-size:20px}
+  .lede{font-size:12px;margin-top:6px;max-width:300px}
+  .ctr{left:16px;right:16px;transform:none;width:auto;bottom:92px}
+  .num{font-size:116px}
+  .unit{font-size:17px}
+  .ctx{font-size:12.5px;min-height:3.8em}
+  .ruler{width:100%;margin-top:12px}
+  .cta-wrap{left:16px;right:16px;bottom:16px;align-items:stretch}
+  .cta{justify-content:space-between;padding:17px 20px;font-size:15px}
+  .cta-sub{display:none}
+  .hint{display:none}
+  .s2head{bottom:110px}
+  .fallback img{width:86vw;transform:translateY(-10vh)}
+  .lead{grid-template-columns:1fr;gap:28px;padding-bottom:60px}
+  .hall{grid-template-columns:1fr 1fr;gap:16px 18px}
+  .hall .cn{grid-column:1}
+  .hall>div:nth-child(2){grid-column:1/3;grid-row:2}
+  .hall svg{grid-column:2;grid-row:1}
+  .hall figure{grid-column:1/3}
+  .hall .act{grid-column:1/3;flex-direction:row}
+  .hall .act>*{flex:1}
+  .more{grid-template-columns:1fr}
+  .dock .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+  .grain{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#celebrar">Pular para os salões</a>
+<main>
+<section id="stage" aria-label="Mesa para 1 ou para 550">
+  <div class="sticky" id="sticky">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="fallback" aria-hidden="true"><img src="img/plate.webp" alt=""></div>
+    <div id="photo" aria-hidden="true"><img src="../media/orig/socialpano.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="light" aria-hidden="true"></div>
+    <div class="sweep" aria-hidden="true"></div>
+    <canvas class="grain" id="grain" aria-hidden="true"></canvas>
+
+    <div class="hud" id="hud">
+      <header class="top">
+        <a class="brand" href="#" aria-label="Restaurante Glória — início"><img src="../media/orig/logo.png" alt="Restaurante Glória" width="64" height="34"><span>Joinville · SC<br>Bairro Glória</span></a>
+        <nav class="nav" aria-label="Jornadas">
+          <button class="chip" id="chip" aria-expanded="false" aria-controls="pop"><i class="dot" id="dot"></i><span id="chipTxt">Almoço hoje · 11h–14h15</span></button>
+          <a class="btn-ghost" href="#celebrar">Celebrar ↓</a>
+        </nav>
+      </header>
+      <div class="pop" id="pop" role="dialog" aria-label="Almoçar no Glória">
+        <h3>Almoçar</h3>
+        <div class="st" id="popSt"></div>
+        <dl>
+          <dt>Seg–sáb</dt><dd>11h às 14h15</dd>
+          <dt>Dom e feriados</dt><dd>11h às 14h45</dd>
+          <dt>Buffet</dt><dd>comida a quilo — carnes, acompanhamentos, saladas e sobremesas</dd>
+          <dt>Endereço</dt><dd>R. Marquês de Olinda, 3451 · Glória · Joinville/SC</dd>
+        </dl>
+        <p>Comida caseira e culinária alemã. Estacionamento amplo e gratuito para mais de 260 carros, dois buffets com quatro acessos, climatização, acessibilidade e espaço infantil.</p>
+        <div class="row">
+          <a class="p" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Marqu%C3%AAs+de+Olinda%2C+3451+-+Gl%C3%B3ria%2C+Joinville+-+SC" target="_blank" rel="noopener">Como chegar ↗</a>
+          <a href="tel:+554734222919">(47) 3422-2919</a>
+          <a href="https://www.ifood.com.br/delivery/joinville-sc/restaurante-gloria-delivery-gloria/f60fbbe5-1ad5-410e-8a05-7ce4b188c744" target="_blank" rel="noopener">Delivery iFood ↗</a>
+        </div>
+      </div>
+
+      <div class="intro" id="intro">
+        <h1><span class="l"><span>Mesa para 1</span></span><span class="l"><span>ou para <em>550</em>.</span></span></h1>
+        <p class="lede">Almoço de buffet a quilo todos os dias. Três salões para celebrar. Role ou arraste o número para pôr mais gente à mesa.</p>
+      </div>
+
+      <div class="room" id="room" aria-hidden="true"><div class="rn" id="rn"></div><div class="rc"><b id="rcap"></b><i>contorno ilustrativo · não é planta</i></div></div>
+
+      <div class="s2head" id="s2head"><p>Celebrar · Salão Social · foto real</p><h2 id="h2c">550 lugares à mesa.</h2></div>
+
+      <div class="ctr" id="ctr">
+        <div class="ctr-k"><span id="ctrLbl">Convidados</span><span class="drag" aria-hidden="true"><svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 1 1 5l4 4M17 1l4 4-4 4M1 5h20"/></svg>arraste</span></div>
+        <div class="num" id="num" role="slider" tabindex="0" aria-label="Número de convidados" aria-valuemin="1" aria-valuemax="550" aria-valuenow="1" aria-valuetext="1 pessoa — almoço hoje" aria-describedby="ctx"></div>
+        <div class="ctr-r"><div class="unit" id="unit">pessoa à mesa</div><div class="ctx" id="ctx"></div></div>
+        <div class="ruler" id="ruler" aria-hidden="true"><div class="ax"></div><div class="fill" id="rfill"></div><div class="kn" id="rkn"></div></div>
+      </div>
+
+      <div class="cta-wrap">
+        <a class="cta" id="cta" href="https://wa.me/5547996382552" target="_blank" rel="noopener"><span id="ctaTxt">Pedir orçamento para <span class="n">1</span> pessoa</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></a>
+        <div class="cta-sub">WhatsApp <a href="https://wa.me/5547996382552">(47) 99638-2552</a> · tel. <a href="tel:+554734222919">(47) 3422-2919</a></div>
+      </div>
+      <div class="hint" id="hint" aria-hidden="true"><i></i>role para pôr mais gente à mesa</div>
+      <div class="sr" aria-live="polite" id="live"></div>
+    </div>
+  </div>
+</section>
+
+<section id="celebrar" aria-labelledby="h2c">
+  <div class="s2hero" aria-hidden="true">
+    <img src="../media/orig/socialpano.webp" alt="" loading="lazy" decoding="async" width="1280" height="548">
+    <div class="s2in"><p class="k">Celebrar · Salão Social</p><p class="h">550 lugares à mesa.</p></div>
+  </div>
+  <div class="wrap">
+    <div class="lead">
+      <p>O maior e mais tradicional dos nossos salões — um dos mais conhecidos locais de eventos de Joinville, com diferentes layouts e centenas de casamentos, formaturas e festas corporativas.</p>
+      <div class="types" aria-label="Tipos de evento"><span>Casamentos</span><span>Formaturas</span><span>Corporativos</span><span>Eventos sociais</span></div>
+    </div>
+    <div class="halls">
+      <h3>Três salões · capacidades verificadas</h3>
+      <div class="hall" data-n="140">
+        <div class="cn">140<small>pessoas, no máximo</small></div>
+        <div><h4>Salão Nobre</h4><p>Eventos sociais e corporativos, com requinte e praticidade.</p></div>
+        <svg viewBox="0 0 220 90" aria-hidden="true" data-plan="0"></svg>
+        <figure><img src="../media/orig/nobreA.webp" alt="Salão Nobre decorado para cerimônia" loading="lazy" decoding="async"></figure>
+        <div class="act"><button data-set="140">Ver 140 à mesa</button><a class="p" data-wa="140" href="https://wa.me/5547996382552" target="_blank" rel="noopener">Orçamento</a></div>
+      </div>
+      <div class="hall" data-n="150">
+        <div class="cn">150<small>convidados, no máximo</small></div>
+        <div><h4>Salão Verde &amp; Branco</h4><p>Aconchegante e prático. Cardápios já elaborados para almoço ou jantar; equipe de maîtres, garçons, recepcionistas e decoração.</p></div>
+        <svg viewBox="0 0 220 90" aria-hidden="true" data-plan="1"></svg>
+        <figure><img src="../media/orig/vbA.webp" alt="Salão Verde e Branco com mesas postas e poltronas" loading="lazy" decoding="async"></figure>
+        <div class="act"><button data-set="150">Ver 150 à mesa</button><a class="p" data-wa="150" href="https://wa.me/5547996382552" target="_blank" rel="noopener">Orçamento</a></div>
+      </div>
+      <div class="hall" data-n="550">
+        <div class="cn">550<small>pessoas, no máximo</small></div>
+        <div><h4>Salão Social</h4><p>O maior e mais tradicional. Diferentes layouts para casamentos, formaturas e festas corporativas.</p></div>
+        <svg viewBox="0 0 220 90" aria-hidden="true" data-plan="2"></svg>
+        <figure><img src="../media/orig/lustre.webp" alt="Festa no Glória: teto de flores e lustre de cristal" loading="lazy" decoding="async"></figure>
+        <div class="act"><button data-set="550">Ver 550 à mesa</button><a class="p" data-wa="550" href="https://wa.me/5547996382552" target="_blank" rel="noopener">Orçamento</a></div>
+      </div>
+      <p class="note">Plantas acima são esquemas ilustrativos (mesas de 10 lugares), não plantas fiéis dos salões.</p>
+    </div>
+    <div class="more">
+      <div><h5>Tour 360º</h5><p>Percorra os espaços antes de marcar a visita.</p><p><a href="https://restaurantegloria.com.br/site/tour/" target="_blank" rel="noopener">Abrir o tour 360º ↗</a></p></div>
+      <div><h5>Pratos congelados</h5><p>Saboreie nossas delícias na sua casa. Delivery pelo <a href="https://www.ifood.com.br/delivery/joinville-sc/restaurante-gloria-delivery-gloria/f60fbbe5-1ad5-410e-8a05-7ce4b188c744" target="_blank" rel="noopener">iFood ↗</a></p></div>
+      <div><h5>Bastidores</h5><div class="ph">Placeholder · vídeo de 8 s da montagem de um salão, vista de cima (shot list #E1)</div></div>
+    </div>
+  </div>
+  <footer>
+    <img src="../media/orig/logo.png" alt="Restaurante Glória" loading="lazy">
+    <div>R. Marquês de Olinda, 3451 · Glória · Joinville/SC</div>
+    <div><a href="tel:+554734222919">(47) 3422-2919</a> · <a href="https://wa.me/5547996382552">WhatsApp (47) 99638-2552</a> · <a href="mailto:restaurante@restaurantegloria.com.br">restaurante@restaurantegloria.com.br</a></div>
+    <div><a href="https://facebook.com/RestauranteGloria" target="_blank" rel="noopener">Facebook</a> · 33 anos de tradição</div>
+  </footer>
+</section>
+</main>
+<div class="dock" id="dock" aria-label="Seu orçamento"><button id="dockUp" aria-label="Voltar à mesa"><span class="dn" id="dockN">550</span><span class="lbl">pessoas · ajustar ↑</span></button><a id="dockWa" href="https://wa.me/5547996382552" target="_blank" rel="noopener">Pedir orçamento</a></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
